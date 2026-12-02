@@ -11,6 +11,15 @@ const authenticatedMember = vi.hoisted(() => ({
   },
 }));
 
+const accessCookies = vi.hoisted(() => new Map<string, string>());
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-forwarded-for": "192.0.2.1" }),
+  cookies: async () => ({
+    get: (name: string) => accessCookies.has(name) ? { name, value: accessCookies.get(name)! } : undefined,
+    set: (name: string, value: string) => { accessCookies.set(name, value); },
+  }),
+}));
+
 class NotFoundError extends Error {}
 
 vi.mock("@/lib/authorization", () => ({
@@ -30,6 +39,11 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+import { cookies } from "next/headers";
+import { generateMetadata as publicProposalMetadata } from "@/app/p/[slug]/page";
+import { unlockProposalAction } from "@/app/p/[slug]/actions";
+import { consumeProposalUnlockAttempt, saveProposalPassword } from "@/data/proposal-access";
+import { createProposalAccessToken, proposalAccessCookieName, proposalUnlockRateKey, verifyProposalAccessToken } from "@/lib/proposal-access";
 import PublicProposalPage from "@/app/p/[slug]/page";
 import EditProposalPage from "@/app/proposals/[proposalId]/edit/page";
 import ProposalPreviewPage from "@/app/proposals/[proposalId]/preview/page";
@@ -65,6 +79,7 @@ import {
   users,
   workspaceMembers,
   workspaces,
+  verifications,
 } from "@/db/schema";
 import type { ProposalSectionContent } from "@/db/types";
 import { createDefaultProposalSections } from "@/lib/draft-proposal";
@@ -79,6 +94,7 @@ function responseInput(revisionId: string, decision: "ACCEPTED" | "DECLINED") {
   };
 }
 
+const rateTestId = randomUUID();
 const runId = randomUUID().slice(0, 8);
 const ids = {
   userA: randomUUID(),
@@ -320,6 +336,10 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await database.delete(verifications).where(inArray(verifications.identifier, [
+    proposalUnlockRateKey(ids.proposalA, "all"), proposalUnlockRateKey(ids.proposalA, "source:192.0.2.1"),
+    proposalUnlockRateKey(rateTestId, "all"), proposalUnlockRateKey(rateTestId, "source:192.0.2.2"),
+  ]));
   await database
     .update(proposals)
     .set({ currentPublishedRevisionId: null })
@@ -906,6 +926,66 @@ describe("cross-workspace proposal authorization", () => {
     expect(content.type === "objectives" && content.items.at(-1)?.text).toBe("Another batched objective");
     expect((await saveInlineCollectionChangesAction(input)).status).toBe("conflict");
     expect((await getPublishedProposalBySlug(slugs.proposalA))?.content).toEqual(publishedBefore?.content);
+  });
+
+  test("optional proposal passwords protect content, metadata and responses and can be changed or removed", async () => {
+    authenticateAs("A");
+    let proposal = (await editable("A"))!;
+    const publication = await publishProposalDraft({ workspaceId: ids.workspaceA, userId: ids.userA, proposalId: ids.proposalA, expectedUpdatedAt: proposal.updatedAt });
+    expect(publication.status).toBe("ok");
+    proposal = (await editable("A"))!;
+    const password = "Private client password 2026";
+    const input = { workspaceId: ids.workspaceA, userId: ids.userA, proposalId: ids.proposalA, expectedUpdatedAt: proposal.updatedAt, enabled: true, password };
+    expect((await saveProposalPassword({ ...input, workspaceId: ids.workspaceB, userId: ids.userB })).status).toBe("not_found");
+    expect((await saveProposalPassword({ ...input, password: "short" })).status).toBe("invalid");
+    expect((await saveProposalPassword(input)).status).toBe("ok");
+    expect((await saveProposalPassword(input)).status).toBe("conflict");
+    const protectedRevision = (await getPublishedProposalBySlug(slugs.proposalA))!;
+    expect(protectedRevision.passwordProtected).toBe(true);
+    expect(protectedRevision.passwordHash).not.toBe(password);
+    expect(JSON.stringify(await editable("A"))).not.toContain(protectedRevision.passwordHash!);
+    const responseToken = createProposalResponseToken(protectedRevision.revisionId);
+    const pageInput = { params: Promise.resolve({ slug: slugs.proposalA }), searchParams: Promise.resolve({ response: responseToken }) };
+    const locked = await PublicProposalPage(pageInput);
+    expect(locked.props).toEqual({ slug: slugs.proposalA, responseToken });
+    const metadata = await publicProposalMetadata(pageInput);
+    expect(metadata.title).toBe("Private proposal — Forthway");
+    expect(JSON.stringify(metadata)).not.toContain("Client A");
+    expect((await recordPublicProposalResponse({ slug: slugs.proposalA, ...responseInput(protectedRevision.revisionId, "ACCEPTED") })).status).toBe("unavailable");
+    const unlockForm = new FormData(); unlockForm.set("slug", slugs.proposalA); unlockForm.set("password", "Wrong client password"); unlockForm.set("responseToken", responseToken);
+    expect((await unlockProposalAction({ status: "idle", message: "" }, unlockForm)).status).toBe("error");
+    expect(accessCookies.size).toBe(0);
+    unlockForm.set("password", password);
+    await expect(unlockProposalAction({ status: "idle", message: "" }, unlockForm)).rejects.toThrow(`Unexpected redirect to /p/${slugs.proposalA}?response=${responseToken}`);
+    const accessToken = (await cookies()).get(proposalAccessCookieName(ids.proposalA))!.value;
+    expect(verifyProposalAccessToken(ids.proposalA, protectedRevision.revisionId, protectedRevision.passwordHash, accessToken)).toBe(true);
+    const unlocked = await PublicProposalPage(pageInput);
+    expect(unlocked.type).toBe("main");
+    expect((await recordPublicProposalResponse({ slug: slugs.proposalA, accessToken, ...responseInput(protectedRevision.revisionId, "ACCEPTED") })).status).toBe("ok");
+    proposal = (await editable("A"))!;
+    expect((await saveProposalPassword({ ...input, expectedUpdatedAt: proposal.updatedAt, password: "A different client password" })).status).toBe("ok");
+    const changed = (await getPublishedProposalBySlug(slugs.proposalA))!;
+    expect(verifyProposalAccessToken(ids.proposalA, changed.revisionId, changed.passwordHash, accessToken)).toBe(false);
+    expect((await PublicProposalPage(pageInput)).props).toEqual({ slug: slugs.proposalA, responseToken });
+    expect((await recordPublicProposalResponse({ slug: slugs.proposalA, accessToken, ...responseInput(changed.revisionId, "DECLINED") })).status).toBe("unavailable");
+    const freshToken = createProposalAccessToken(ids.proposalA, changed.revisionId, changed.passwordHash!);
+    proposal = (await editable("A"))!;
+    await publishProposalDraft({ workspaceId: ids.workspaceA, userId: ids.userA, proposalId: ids.proposalA, expectedUpdatedAt: proposal.updatedAt });
+    const republished = (await getPublishedProposalBySlug(slugs.proposalA))!;
+    expect(verifyProposalAccessToken(ids.proposalA, republished.revisionId, republished.passwordHash, freshToken)).toBe(false);
+    proposal = (await editable("A"))!;
+    expect((await saveProposalPassword({ ...input, expectedUpdatedAt: proposal.updatedAt, enabled: false, password: "" })).status).toBe("ok");
+    const open = (await getPublishedProposalBySlug(slugs.proposalA))!;
+    expect(open.passwordProtected).toBe(false);
+    expect(open.passwordHash).toBeNull();
+    expect((await PublicProposalPage(pageInput)).type).toBe("main");
+    accessCookies.clear();
+  });
+  test("unlock attempts are limited persistently and reset after their window", async () => {
+    const now = new Date();
+    const attempts = await Promise.all(Array.from({ length: 11 }, () => consumeProposalUnlockAttempt(rateTestId, "192.0.2.2", now)));
+    expect(attempts.filter(Boolean)).toHaveLength(10);
+    expect(await consumeProposalUnlockAttempt(rateTestId, "192.0.2.2", new Date(now.getTime() + 15 * 60 * 1000 + 1))).toBe(true);
   });
 
 });

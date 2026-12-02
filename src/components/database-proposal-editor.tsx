@@ -1,5 +1,6 @@
 "use client";
 
+import { ProposalPasswordSettings } from "@/components/proposal-password-settings";
 import Link from "next/link";
 import { useActionState, useMemo, useState } from "react";
 
@@ -386,6 +387,7 @@ function ProposalDetailsForm({ proposal }: { proposal: EditableProposal }) {
         </div>
         <FormFooter state={state} pending={pending} />
       </form>
+      <ProposalPasswordSettings key={`${proposal.id}:${proposal.passwordProtected}`} proposalId={proposal.id} updatedAt={proposal.updatedAt} passwordProtected={proposal.passwordProtected} />
     </>
   );
 }

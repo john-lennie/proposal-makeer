@@ -127,6 +127,7 @@ export interface PublishedProposal {
   publishedAt: Date;
   decision: "ACCEPTED" | "DECLINED" | null;
   passwordProtected: boolean;
+  passwordHash?: string | null;
 }
 
 export async function getPublishedProposalBySlug(
@@ -141,6 +142,7 @@ export async function getPublishedProposalBySlug(
       publishedAt: proposalRevisions.publishedAt,
       decision: proposalResponses.decision,
       passwordProtected: proposals.passwordProtectionEnabled,
+      passwordHash: proposals.passwordHash,
     })
     .from(proposals)
     .innerJoin(

@@ -1,5 +1,6 @@
 "use server";
 
+import { saveProposalPassword } from "@/data/proposal-access";
 import { revalidatePath } from "next/cache";
 
 import {
@@ -394,4 +395,20 @@ export async function unpublishProposalAction(
         "The proposal could not be unpublished because of a server error. Refresh and try again.",
     };
   }
+}
+
+
+export async function saveProposalPasswordAction(_state: EditorActionState, formData: FormData): Promise<EditorActionState> {
+  const { workspaceId, userId } = await requireWorkspaceMember();
+  const proposalId = text(formData, "proposalId");
+  const expectedUpdatedAt = text(formData, "expectedUpdatedAt");
+  if (!validId(proposalId) || !Number.isFinite(Date.parse(expectedUpdatedAt))) return { status: "error", message: "Invalid proposal request." };
+  try {
+    const result = await saveProposalPassword({ workspaceId, userId, proposalId, expectedUpdatedAt, enabled: text(formData, "enabled") === "yes", password: text(formData, "password") });
+    if (result.status === "ok") {
+      revalidateProposal(proposalId);
+      if (result.publishedSlug) revalidatePath(`/p/${result.publishedSlug}`);
+    }
+    return { ...mutationState(result), ...(result.status === "ok" ? { message: "Client link protection saved. This applies immediately to the published proposal." } : {}) };
+  } catch { return { status: "error", message: "Client link protection could not be saved. Please try again." }; }
 }

@@ -6,6 +6,7 @@ import {
   proposalRevisions,
   proposals,
 } from "@/db/schema";
+import { verifyProposalAccessToken } from "@/lib/proposal-access";
 import { parseProposalContentSnapshot } from "@/lib/published-proposal";
 import {
   hashProposalResponseMetadata,
@@ -29,6 +30,7 @@ export async function recordPublicProposalResponse(input: {
   sourceIpHash?: string;
   userAgent?: string;
   now?: Date;
+  accessToken?: string;
 }): Promise<ProposalResponseResult> {
   return database.transaction(async (transaction) => {
     await transaction.execute(
@@ -44,6 +46,8 @@ export async function recordPublicProposalResponse(input: {
 
     const published = await transaction
       .select({
+        proposalId: proposals.id,
+        passwordHash: proposals.passwordHash,
         revisionId: proposalRevisions.id,
         content: proposalRevisions.contentSnapshot,
         expiresAt: proposalRevisions.expiresAtSnapshot,
@@ -71,7 +75,7 @@ export async function recordPublicProposalResponse(input: {
 
     const now = input.now ?? new Date();
     if (
-      published.passwordProtected ||
+      (published.passwordProtected && !verifyProposalAccessToken(published.proposalId, published.revisionId, published.passwordHash, input.accessToken, now.getTime())) ||
       !parseProposalContentSnapshot(published.content) ||
       (published.expiresAt && published.expiresAt < now) ||
       !verifyProposalResponseToken(published.revisionId, input.responseToken)

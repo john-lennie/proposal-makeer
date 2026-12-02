@@ -32,6 +32,7 @@ export interface EditableProposal {
   slug: string;
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   currency: string;
+  passwordProtected: boolean;
   theme: ThemeSettings;
   client: {
     id: string;
@@ -81,6 +82,7 @@ export async function getEditableProposal(
       slug: proposals.slug,
       status: proposals.status,
       currency: proposals.currency,
+      passwordProtected: proposals.passwordProtectionEnabled,
       theme: proposals.themeSettings,
       workspaceBrand: workspaces.brandSettings,
       workspaceName: workspaces.name,
@@ -140,6 +142,7 @@ export async function getEditableProposal(
     slug: proposal.slug,
     status: proposal.status,
     currency: proposal.currency,
+    passwordProtected: proposal.passwordProtected,
     theme: resolveBrand(proposal.workspaceBrand, { displayName: proposal.workspaceName, ...proposal.theme }),
     client: { id: proposal.clientId, name: proposal.clientName },
     updatedAt: proposal.updatedAt.toISOString(),

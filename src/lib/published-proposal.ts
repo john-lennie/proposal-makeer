@@ -232,8 +232,9 @@ export function parseProposalContentSnapshot(
 export function isPublishedProposalVisible(
   proposal: PublishedProposal | null,
   now = new Date(),
+  passwordUnlocked = false,
 ): proposal is PublishedProposal {
-  if (!proposal || proposal.passwordProtected) return false;
+  if (!proposal || (proposal.passwordProtected && !passwordUnlocked)) return false;
 
   const snapshot = parseProposalContentSnapshot(proposal.content);
   if (!snapshot) return false;
@@ -391,8 +392,9 @@ export function toProposalViewModel(
 export function selectPublicProposal(
   proposal: PublishedProposal | null,
   now = new Date(),
+  passwordUnlocked = false,
 ): DemoProposal | null {
-  if (!isPublishedProposalVisible(proposal, now)) return null;
+  if (!isPublishedProposalVisible(proposal, now, passwordUnlocked)) return null;
 
   const snapshot = parseProposalContentSnapshot(proposal.content);
   return snapshot ? toProposalViewModel(proposal, snapshot) : null;

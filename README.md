@@ -118,8 +118,9 @@ The dashboard, proposal creation, editor, and private preview routes require an
 active session and active `WorkspaceMember` record. The marketing page and
 published proposals under `/p/[slug]` remain public.
 
-Published proposal content is publicly viewable to anyone with its URL, but
-acceptance and decline require the revision-bound private response link shown to
+Published proposal content is viewable to anyone with its URL unless the owner
+enables client link password protection. Acceptance and decline also require
+the revision-bound private response link shown to
 the proposal owner after publishing. That link is sensitive: share it only with
 the intended client. Republishing creates a new link and prevents the previous
 revision's link from deciding on the new revision. Rotating
@@ -167,7 +168,7 @@ all of the following before deploying the application for real users:
       value.
 - [ ] Add `AUTH_EMAIL_FROM` using the verified domain, for example
       `forthway.app <auth@forthway.app>`.
-- [ ] Set Production `BETTER_AUTH_URL=https://forthway.app`, without a trailing
+- [ ] Set Production `BETTER_AUTH_URL=https://www.forthway.app`, without a trailing
       slash. Password-reset and verification links use this origin.
 - [ ] Redeploy after configuring the variables; Vercel environment changes do
       not affect previous deployments.
@@ -183,7 +184,7 @@ real users.
 Configure these variables in the hosting project's **Production** environment:
 
 ```text
-BETTER_AUTH_URL=https://forthway.app
+BETTER_AUTH_URL=https://www.forthway.app
 AUTH_EMAIL_FROM=forthway.app <auth@forthway.app>
 ```
 
@@ -191,7 +192,7 @@ Verify `forthway.app` as a sending domain in Resend and ensure `RESEND_API_KEY`
 allows sending from that domain. Keep local development's `BETTER_AUTH_URL` set
 to `http://localhost:3000`. Redeploy after changing production variables, then
 request a fresh password-reset email. Its sender should be `forthway.app`, and
-its reset URL should start with `https://forthway.app/api/auth/reset-password/`.
+its reset URL should start with `https://www.forthway.app/api/auth/reset-password/`.
 The reset endpoint then redirects to `/reset-password` on that origin; the
 client requests that relative path. Previously sent emails retain their old URLs.
 
@@ -248,3 +249,25 @@ about unsaved changes. Published revisions change only when republished.
 Project overview body copy remains directly editable without item-management
 controls. Editing text directly on the proposal keeps its floating Save/Cancel
 toolbar.
+
+
+### Optional client link passwords
+
+In **Sections & publish → Proposal details → Client link protection**, enable
+**Password protect this proposal**, set a password of 12–128 characters, and
+choose **Save protection**. Share the password separately from the client link.
+Protection applies immediately to an already published proposal; publishing
+again is not required. Leave the password empty to retain an existing password,
+or uncheck protection and save to make the link public again.
+
+Protected pages require the password before returning proposal content or
+client-specific metadata. Unlocks last up to 24 hours in an HTTP-only cookie and
+are bound to the proposal, current revision, and password hash. Changing the
+password, republishing, or rotating `BETTER_AUTH_SECRET` invalidates unlocks.
+Acceptance/decline requires both the private response link and a valid unlock.
+Workspace draft previews remain accessible through the workspace's normal sign-in.
+
+Passwords use Better Auth's salted password hashing. Unlock attempts are limited
+to 10 per source and 100 per proposal in a 15-minute window, using namespaced
+counters in the existing PostgreSQL verification store. This feature uses the
+existing proposal password columns and verification table; no migration is needed.

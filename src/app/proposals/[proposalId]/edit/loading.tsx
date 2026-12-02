@@ -25,6 +25,12 @@ export default function ProposalEditorLoading() {
             <div className="grid gap-6 sm:grid-cols-2"><div className="sm:col-span-2"><SkeletonField label="Proposal title" /></div><SkeletonField label="Client name" /><SkeletonField label="Public slug" /></div>
             <div className="mt-7 flex items-center justify-between gap-4 border-t border-black/10 pt-5"><Skeleton className="h-3 w-40" /><Skeleton className="h-10 w-28" /></div>
           </div>
+          <div className="editor-panel mt-6">
+            <h2 className="text-lg text-black">Client link protection</h2>
+            <div className="mt-3 grid gap-3"><Skeleton className="h-3 w-full" /><Skeleton className="h-3 w-3/4" /></div>
+            <div className="mt-5 flex items-center gap-3"><Skeleton className="size-4" /><Skeleton className="h-3 w-48" /></div>
+            <Skeleton className="ml-auto mt-6 h-9 w-32" />
+          </div>
         </div>
       </main>
     </div>
