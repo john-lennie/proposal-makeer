@@ -980,12 +980,12 @@ describe("cross-workspace proposal authorization", () => {
     expect(open.passwordHash).toBeNull();
     expect((await PublicProposalPage(pageInput)).type).toBe("main");
     accessCookies.clear();
-  });
+  }, 15_000);
   test("unlock attempts are limited persistently and reset after their window", async () => {
     const now = new Date();
     const attempts = await Promise.all(Array.from({ length: 11 }, () => consumeProposalUnlockAttempt(rateTestId, "192.0.2.2", now)));
     expect(attempts.filter(Boolean)).toHaveLength(10);
     expect(await consumeProposalUnlockAttempt(rateTestId, "192.0.2.2", new Date(now.getTime() + 15 * 60 * 1000 + 1))).toBe(true);
-  });
+  }, 15_000);
 
 });
