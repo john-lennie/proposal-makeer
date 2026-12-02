@@ -12,8 +12,8 @@ const links = [
 
 export function PublicProposalNav({ proposal, theme = {} }: { proposal: DemoProposal; theme?: ThemeSettings }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5" style={brandStyle(theme)}>
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between rounded-full border border-white/15 bg-[#20231d]/92 px-4 py-2.5 text-[#f4f0e7] shadow-lg shadow-black/10 backdrop-blur-md sm:px-5">
+    <header className="proposal-navigation fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5" style={brandStyle(theme)}>
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between rounded-full border border-black/10 bg-white/95 px-4 py-2.5 text-black backdrop-blur-md sm:px-5">
         <a
           href="#cover"
           className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em]"
@@ -31,7 +31,7 @@ export function PublicProposalNav({ proposal, theme = {} }: { proposal: DemoProp
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/10 hover:text-white"
+                  className="rounded-full px-3 py-2 text-xs proposal-nav-link transition hover:bg-black/5"
                 >
                   {link.label}
                 </a>
@@ -41,7 +41,7 @@ export function PublicProposalNav({ proposal, theme = {} }: { proposal: DemoProp
         </nav>
         <a
           href="#acceptance"
-          className="rounded-full bg-[var(--brand-accent)] px-4 py-2 text-xs font-semibold text-[var(--brand-on-accent)] transition hover:opacity-90"
+          className="button proposal-button-primary px-4 py-2 text-xs"
         >
           Review &amp; accept
         </a>

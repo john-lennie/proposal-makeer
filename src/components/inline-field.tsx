@@ -143,14 +143,14 @@ export function InlineField({ spec, currency, errorMessage, active, disabled, on
       onDrop={(event) => event.preventDefault()}
     >{display}</span>
     {active && createPortal(
-      <div ref={toolbarRef} className="inline-field-toolbar" role="group" aria-label={`Editing ${spec.label}`} style={position}
+      <div ref={toolbarRef} className="ui-shell ui-light inline-field-toolbar" role="group" aria-label={`Editing ${spec.label}`} style={position}
         onKeyDown={(event) => { if (event.key === "Escape" && !disabled) close(); }}>
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className="button button-dark px-4 py-2 disabled:opacity-50" disabled={disabled} onClick={() => void submit()}>{disabled ? "Saving…" : "Save"}</button>
           <button type="button" className="text-link disabled:opacity-50" disabled={disabled} onClick={close}>Cancel</button>
-          <span className="text-xs text-ink/65">{spec.label}{spec.money ? ` · ${currency}` : ""}</span>
+          <span className="text-xs text-ui-muted">{spec.label}{spec.money ? ` · ${currency}` : ""}</span>
         </div>
-        {errorMessage && <p id={errorId} className="mt-3 text-sm leading-6 text-red-700">{errorMessage}</p>}
+        {errorMessage && <p id={errorId} className="mt-3 text-sm leading-6 text-ui-danger">{errorMessage}</p>}
       </div>, document.body,
     )}
   </>;

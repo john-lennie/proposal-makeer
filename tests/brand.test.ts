@@ -29,7 +29,7 @@ describe("brand validation and publication", () => {
   test("chooses readable text on light and dark accent colors and ignores invalid CSS", () => {
     expect(brandStyle({ accentColor: "#ffffff" })).toHaveProperty("--brand-on-accent", "#000000");
     expect(brandStyle({ accentColor: "#000000" })).toHaveProperty("--brand-on-accent", "#ffffff");
-    expect(brandStyle({ accentColor: "url(unsafe)" })).toHaveProperty("--brand-accent", "#677057");
+    expect(brandStyle({ accentColor: "url(unsafe)" })).toHaveProperty("--brand-accent", "#4169e1");
   });
   test("accepts older snapshots and preserves brand settings in new snapshots", () => {
     const snapshot = { schemaVersion: 1, proposalId: "test", title: "Test", client: { name: "Client" }, provider: { displayName: "Studio" }, currency: "CAD", theme: {}, sections: createDefaultProposalSections("Test", "Client") };

@@ -23,12 +23,12 @@ export function BrandSettingsForm({ brand, canEdit }: { brand: ThemeSettings; ca
           </label>
           <label><span className="field-label">Logo image URL</span>
             <input name="logoAssetUrl" type="url" value={values.logoAssetUrl} onChange={(e) => set("logoAssetUrl", e.target.value)} maxLength={2048} placeholder="https://yourstudio.com/logo.png" aria-describedby="logo-hint" />
-            <span id="logo-hint" className="mt-2 block text-xs leading-5 text-ink/60">Use a publicly accessible HTTPS image. Leave empty to use your studio’s initial.</span>
+            <span id="logo-hint" className="mt-2 block text-xs leading-5 text-ui-text/60">Use a publicly accessible HTTPS image. Leave empty to use your studio’s initial.</span>
           </label>
           <div><label htmlFor="brand-accent-color" className="field-label">Accent color</label>
             <span className="flex items-center gap-3">
-              <input type="color" aria-label="Choose accent color" className="size-12 shrink-0 cursor-pointer rounded-md border border-ink/20 bg-transparent p-1" value={/^#[0-9a-f]{6}$/i.test(values.accentColor) ? values.accentColor : DEFAULT_BRAND.accentColor} onChange={(e) => set("accentColor", e.target.value)} />
-              <input id="brand-accent-color" name="accentColor" value={values.accentColor} onChange={(e) => set("accentColor", e.target.value)} pattern="#[0-9a-fA-F]{6}" required placeholder="#677057" maxLength={7} />
+              <input type="color" aria-label="Choose accent color" className="size-12 shrink-0 cursor-pointer rounded-md border border-ui-text/20 bg-transparent p-1" value={/^#[0-9a-f]{6}$/i.test(values.accentColor) ? values.accentColor : DEFAULT_BRAND.accentColor} onChange={(e) => set("accentColor", e.target.value)} />
+              <input id="brand-accent-color" name="accentColor" value={values.accentColor} onChange={(e) => set("accentColor", e.target.value)} pattern="#[0-9a-fA-F]{6}" required placeholder="#4169e1" maxLength={7} />
             </span>
           </div>
           <label><span className="field-label">Heading typography</span>
@@ -39,12 +39,12 @@ export function BrandSettingsForm({ brand, canEdit }: { brand: ThemeSettings; ca
           </label>
           {canEdit && <button className="button button-dark justify-self-start" type="submit">{pending ? "Saving…" : "Save brand"}</button>}
         </fieldset>
-        {!canEdit && <p className="mt-5 text-sm text-ink/65">Ask a workspace owner or admin to update your brand.</p>}
-        <p role={state.status === "error" ? "alert" : "status"} aria-live="polite" className={`mt-5 text-sm leading-6 ${state.status === "error" ? "text-red-700" : "text-olive"}`}>{state.message}</p>
+        {!canEdit && <p className="mt-5 text-sm text-ui-text/65">Ask a workspace owner or admin to update your brand.</p>}
+        <p role={state.status === "error" ? "alert" : "status"} aria-live="polite" className={`mt-5 text-sm leading-6 ${state.status === "error" ? "text-ui-danger" : "text-ui-accent"}`}>{state.message}</p>
       </form>
       <div className="lg:sticky lg:top-8">
-        <p className="eyebrow mb-4 text-olive">Live brand preview</p>
-        <div className="brand-proposal overflow-hidden rounded-xl border border-ink/10 bg-[#f5f1e8]" style={brandStyle(values)}>
+        <p className="eyebrow mb-4 text-ui-accent">Live brand preview</p>
+        <div className="brand-proposal text-ink overflow-hidden rounded-xl border border-ink/10 bg-[#f5f1e8]" style={brandStyle(values)}>
           <div className="p-8 sm:p-10">
             <div className="flex items-center gap-3 text-sm font-semibold">
               {showLogo ? (
@@ -59,7 +59,7 @@ export function BrandSettingsForm({ brand, canEdit }: { brand: ThemeSettings; ca
           </div>
           <div className="bg-[var(--brand-accent)] p-8 text-[var(--brand-on-accent)] sm:p-10"><p className="brand-heading text-3xl">A considered approach.</p></div>
         </div>
-        <p className="mt-4 text-xs leading-5 text-ink/60">Brand changes update all drafts. Published proposals keep the brand used when they were published.</p>
+        <p className="mt-4 text-xs leading-5 text-ui-text/60">Brand changes update all drafts. Published proposals keep the brand used when they were published.</p>
       </div>
     </div>
   );

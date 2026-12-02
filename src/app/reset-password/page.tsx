@@ -1,7 +1,7 @@
 import { AuthForm } from "@/components/auth-form";
 
 export const metadata = {
-  title: "Reset password — Sonder",
+  title: "Reset password — Forthway",
 };
 
 export default async function ResetPasswordPage({

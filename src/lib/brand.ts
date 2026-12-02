@@ -4,8 +4,8 @@ import type { ThemeSettings } from "@/db/types";
 export const DEFAULT_BRAND: Required<ThemeSettings> = {
   displayName: "Your studio",
   logoAssetUrl: "",
-  accentColor: "#677057",
-  headingStyle: "editorial",
+  accentColor: "#4169e1",
+  headingStyle: "modern",
 };
 
 export function isSafeLogoUrl(value: string): boolean {
@@ -30,7 +30,7 @@ export function validateBrand(input: unknown):
     return { success: false, message: "Enter a studio name of up to 160 characters." };
   }
   if (typeof accentColor !== "string" || !/^#[0-9a-f]{6}$/i.test(accentColor)) {
-    return { success: false, message: "Use a six-digit hex color, such as #677057." };
+    return { success: false, message: "Use a six-digit hex color, such as #4169e1." };
   }
   if (typeof logoAssetUrl !== "string" || logoAssetUrl.length > 2048 || !isSafeLogoUrl(logoAssetUrl.trim())) {
     return { success: false, message: "Use an HTTPS image URL for your logo, or leave it empty." };
@@ -60,7 +60,7 @@ export function brandStyle(theme: ThemeSettings): CSSProperties {
   return {
     "--brand-accent": accent,
     "--brand-on-accent": luminance > 0.179 ? "#000000" : "#ffffff",
-    "--brand-heading": theme.headingStyle === "modern"
+    "--brand-heading": theme.headingStyle !== "editorial"
       ? '"Helvetica Neue", Helvetica, Arial, sans-serif'
       : 'Georgia, "Times New Roman", serif',
   } as CSSProperties;

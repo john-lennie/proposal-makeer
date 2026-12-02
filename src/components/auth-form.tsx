@@ -252,17 +252,17 @@ export function AuthForm({
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#f2f1ed] px-5 py-12 text-ink">
+    <main className="ui-shell auth-screen grid min-h-screen place-items-center bg-ui-bg px-5 py-12 text-ui-text">
       <div className="w-full max-w-md">
         <Link
           href="/"
           className="mb-10 inline-flex items-center gap-2.5 font-semibold tracking-[-0.03em]"
         >
           <Mark className="size-6" />
-          Sonder
+          Forthway
         </Link>
-        <section className="rounded-xl border border-ink/10 bg-[#fbfaf7] p-6 sm:p-8">
-          <p className="eyebrow text-olive">{copy[mode].eyebrow}</p>
+        <section className="auth-panel rounded-xl border border-ui-text/10 bg-ui-panel p-6 sm:p-8">
+          <p className="eyebrow text-ui-accent">{copy[mode].eyebrow}</p>
           <h1 className="mt-4 font-display text-4xl leading-none tracking-[-0.04em]">
             {copy[mode].title}
           </h1>
@@ -291,7 +291,7 @@ export function AuthForm({
                 {fieldErrors.name && (
                   <span
                     id="name-error"
-                    className="mt-2 block text-sm text-red-700"
+                    className="mt-2 block text-sm text-ui-danger"
                   >
                     {fieldErrors.name}
                   </span>
@@ -323,7 +323,7 @@ export function AuthForm({
                 {mode === "sign-up" && fieldErrors.email && (
                   <span
                     id="email-error"
-                    className="mt-2 block text-sm text-red-700"
+                    className="mt-2 block text-sm text-ui-danger"
                   >
                     {fieldErrors.email}
                   </span>
@@ -366,7 +366,7 @@ export function AuthForm({
                 {mode === "sign-up" && fieldErrors.password && (
                   <span
                     id="password-error"
-                    className="mt-2 block text-sm text-red-700"
+                    className="mt-2 block text-sm text-ui-danger"
                   >
                     {fieldErrors.password}
                   </span>
@@ -391,7 +391,7 @@ export function AuthForm({
 
             {message && (
               <p
-                className={`text-sm ${isError ? "text-red-700" : "text-olive"}`}
+                className={`text-sm ${isError ? "text-ui-danger" : "text-ui-accent"}`}
                 role={isError ? "alert" : "status"}
                 aria-live="polite"
               >

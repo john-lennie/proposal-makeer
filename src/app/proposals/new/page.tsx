@@ -6,7 +6,7 @@ import { NewProposalForm } from "@/components/new-proposal-form";
 import { requireWorkspaceMember } from "@/lib/authorization";
 
 export const metadata = {
-  title: "New proposal — Sonder",
+  title: "New proposal — Forthway",
 };
 
 export default async function NewProposalPage() {
@@ -19,11 +19,11 @@ export default async function NewProposalPage() {
           <ArrowLeft /> Back to proposals
         </Link>
         <div className="mt-12">
-          <p className="eyebrow text-olive">New proposal</p>
-          <h1 className="mt-4 max-w-xl font-display text-5xl leading-none tracking-[-0.04em] sm:text-6xl">
+          <p className="eyebrow text-ui-accent">New proposal</p>
+          <h1 className="ui-page-title">
             Start with the essential details.
           </h1>
-          <p className="mt-5 max-w-xl leading-7 text-ink/55">
+          <p className="mt-5 max-w-xl leading-7 text-ui-muted">
             We’ll create a polished structure you can shape in the editor.
           </p>
         </div>

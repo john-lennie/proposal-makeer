@@ -34,7 +34,7 @@ if (!isEmailDeliveryConfigured) {
 }
 
 export const auth = betterAuth({
-  appName: "Sonder",
+  appName: "Forthway",
   ...(authEnvironment.baseURL ? { baseURL: authEnvironment.baseURL } : {}),
   ...(authEnvironment.secret ? { secret: authEnvironment.secret } : {}),
   ...(authEnvironment.baseURL
@@ -70,9 +70,9 @@ export const auth = betterAuth({
           async sendResetPassword({ user, url }) {
             await sendAuthEmail({
               to: user.email,
-              subject: "Reset your Sonder password",
-              text: `Reset your Sonder password: ${url}`,
-              html: `<p>Reset your Sonder password using the secure link below.</p><p><a href="${url}">Reset password</a></p>`,
+              subject: "Reset your Forthway password",
+              text: `Reset your Forthway password: ${url}`,
+              html: `<p>Reset your Forthway password using the secure link below.</p><p><a href="${url}">Reset password</a></p>`,
             });
           },
         }
@@ -86,9 +86,9 @@ export const auth = betterAuth({
           async sendVerificationEmail({ user, url }) {
             await sendAuthEmail({
               to: user.email,
-              subject: "Verify your Sonder email",
-              text: `Verify your Sonder email address: ${url}`,
-              html: `<p>Verify your email address to finish setting up Sonder.</p><p><a href="${url}">Verify email</a></p>`,
+              subject: "Verify your Forthway email",
+              text: `Verify your Forthway email address: ${url}`,
+              html: `<p>Verify your email address to finish setting up Forthway.</p><p><a href="${url}">Verify email</a></p>`,
             });
           },
         }

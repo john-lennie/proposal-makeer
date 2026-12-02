@@ -41,6 +41,7 @@ import {
   updateProposalDetailsAction,
   updateSectionAction,
 } from "@/app/proposals/[proposalId]/edit/actions";
+import { saveInlineCollectionAction, saveInlineCollectionChangesAction } from "@/app/proposals/[proposalId]/edit/inline-actions";
 import {
   getEditableProposal,
   updateDraftSection,
@@ -864,4 +865,47 @@ describe("cross-workspace proposal authorization", () => {
     });
     expect(result).toEqual({ status: "not_found", message: "Proposal not found." });
   });
+  test("on-page item changes enforce workspace isolation, reject stale saves, and preserve published content", async () => {
+    const proposal = (await editable("A"))!;
+    const section = proposal.sections.find((item) => item.type === "objectives")!;
+    const publishedBefore = await getPublishedProposalBySlug(slugs.proposalA);
+    const input = { proposalId: ids.proposalA, sectionId: section.id, expectedUpdatedAt: proposal.updatedAt, operation: { path: "items", action: "add" as const } };
+    authenticateAs("B");
+    expect((await saveInlineCollectionAction(input)).status).toBe("error");
+    expect((await editable("A"))!.sections.find((item) => item.id === section.id)!.content).toEqual(section.content);
+    authenticateAs("A");
+    const saved = await saveInlineCollectionAction(input);
+    expect(saved.status).toBe("saved");
+    expect(saved.content?.type === "objectives" && saved.content.items).toHaveLength(section.content.type === "objectives" ? section.content.items.length + 1 : 0);
+    expect((await saveInlineCollectionAction(input)).status).toBe("conflict");
+    const persisted = (await editable("A"))!.sections.find((item) => item.id === section.id)!.content;
+    expect(persisted).toEqual(saved.content);
+    const publishedAfter = await getPublishedProposalBySlug(slugs.proposalA);
+    expect(publishedAfter?.content).toEqual(publishedBefore?.content);
+    expect(publishedAfter?.revisionId).toEqual(publishedBefore?.revisionId);
+  });
+
+  test("batched accordion edits persist together, protect other workspaces, and retain the published revision", async () => {
+    const proposal = (await editable("A"))!;
+    const section = proposal.sections.find((item) => item.type === "objectives")!;
+    const publishedBefore = await getPublishedProposalBySlug(slugs.proposalA);
+    const changes = [
+      { kind: "field" as const, path: "items.0.text", value: "First batched objective" },
+      { kind: "structure" as const, operation: { path: "items", action: "add" as const } },
+      { kind: "field" as const, path: `items.${section.content.type === "objectives" ? section.content.items.length : 0}.text`, value: "Another batched objective" },
+    ];
+    const input = { proposalId: ids.proposalA, sectionId: section.id, expectedUpdatedAt: proposal.updatedAt, changes };
+    authenticateAs("B");
+    expect((await saveInlineCollectionChangesAction(input)).status).toBe("error");
+    authenticateAs("A");
+    const saved = await saveInlineCollectionChangesAction(input);
+    expect(saved.status).toBe("saved");
+    const content = (await editable("A"))!.sections.find((item) => item.id === section.id)!.content;
+    expect(content).toEqual(saved.content);
+    expect(content.type === "objectives" && content.items[0].text).toBe("First batched objective");
+    expect(content.type === "objectives" && content.items.at(-1)?.text).toBe("Another batched objective");
+    expect((await saveInlineCollectionChangesAction(input)).status).toBe("conflict");
+    expect((await getPublishedProposalBySlug(slugs.proposalA))?.content).toEqual(publishedBefore?.content);
+  });
+
 });

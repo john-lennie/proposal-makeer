@@ -21,6 +21,7 @@ describe("proposal presentation", () => {
     expect(html).toContain("Revision 3");
     expect(html).toContain("A considered proposal, prepared for your review.");
     expect(html).not.toContain("inline-field");
+    expect(html).not.toContain("Manage items");
   });
   test("every rendered editable field maps to a server-approved field", () => {
     const paths: string[] = [];

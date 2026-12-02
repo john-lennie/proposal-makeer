@@ -32,7 +32,7 @@ export function NewProposalForm() {
             aria-describedby={state.fields?.title ? "title-error" : undefined}
           />
           {state.fields?.title && (
-            <span id="title-error" className="mt-2 block text-sm text-red-700">
+            <span id="title-error" className="mt-2 block text-sm text-ui-danger">
               {state.fields.title}
             </span>
           )}
@@ -53,24 +53,24 @@ export function NewProposalForm() {
             }
           />
           {state.fields?.clientName && (
-            <span id="client-error" className="mt-2 block text-sm text-red-700">
+            <span id="client-error" className="mt-2 block text-sm text-ui-danger">
               {state.fields.clientName}
             </span>
           )}
         </label>
 
-        <div className="rounded-lg bg-[#eeece5] px-4 py-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[.15em] text-ink/40">
+        <div className="rounded-lg bg-ui-control px-4 py-3">
+          <span className="text-[10px] font-semibold uppercase tracking-[.15em] text-ui-muted">
             Suggested public address
           </span>
-          <p className="mt-1 truncate font-mono text-sm text-ink/70">
+          <p className="mt-1 truncate font-mono text-sm text-ui-muted">
             /p/{suggestedSlug}
           </p>
         </div>
 
         {state.status === "error" && (
           <p
-            className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800"
+            className="rounded-lg bg-ui-danger/10 px-4 py-3 text-sm text-ui-danger"
             role="alert"
           >
             {state.message}

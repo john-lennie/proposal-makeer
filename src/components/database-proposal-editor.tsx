@@ -48,34 +48,25 @@ export function DatabaseProposalEditor({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f2f1ed] text-ink">
-      <header className="flex min-h-[72px] flex-wrap items-center justify-between gap-4 border-b border-ink/10 bg-[#faf9f6] px-4 py-3 sm:px-6">
+    <div className="ui-shell ui-light proposal-workbench flex min-h-screen flex-col bg-ui-bg text-ui-text">
+      <header className="editor-menubar flex min-h-[56px] flex-wrap items-center justify-between gap-4 border-b border-ui-text/10 bg-ui-panel px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-4">
           <Link
             href="/dashboard"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/15 transition hover:bg-ink/5"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-ui-text/15 transition hover:bg-ui-text/5"
             aria-label="Back to dashboard"
           >
             <ArrowLeft />
           </Link>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">{proposal.title}</p>
-            <p className="mt-0.5 flex items-center gap-2 text-xs text-ink/45">
-              <span className="size-1.5 rounded-full bg-olive" />
+            <p className="mt-0.5 flex items-center gap-2 text-xs text-ui-muted">
+              <span className="size-1.5 rounded-full bg-ui-accent" />
               Draft workspace
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <Link href={`/proposals/${proposal.id}/preview?edit=1`} className="button button-light h-10 px-4">Edit on page</Link>
-          <Link href="/settings/brand" className="text-link mx-2 text-sm">Brand</Link>
-          <Link
-            href={`/proposals/${proposal.id}/preview`}
-            className="button button-light h-10 px-4"
-          >
-            <Eye />
-            <span className="hidden sm:inline">Preview</span>
-          </Link>
           <PublicationControls
             proposal={proposal}
             currentPublishedAtLabel={currentPublishedAtLabel}
@@ -83,10 +74,10 @@ export function DatabaseProposalEditor({
         </div>
       </header>
 
-      <div className="grid flex-1 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="border-b border-ink/10 bg-[#e9e8e2] lg:border-b-0 lg:border-r">
+      <div className="grid min-w-0 flex-1 grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="editor-sidebar min-w-0 border-b border-ui-text/10 bg-ui-panel lg:border-b-0 lg:border-r">
           <div className="px-5 py-5">
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-ink/50">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-ui-muted">
               Proposal
             </p>
           </div>
@@ -100,18 +91,18 @@ export function DatabaseProposalEditor({
               aria-current={selectedId === "details" ? "page" : undefined}
               className={`flex min-w-max items-center gap-3 rounded-md px-3 py-3 text-left text-sm transition lg:w-full lg:rounded-none lg:px-5 ${
                 selectedId === "details"
-                  ? "bg-[#d8dccb] text-ink"
-                  : "text-ink/55 hover:bg-white/40 hover:text-ink"
+                  ? "bg-ui-selected text-ui-selection-text"
+                  : "text-ui-muted hover:bg-ui-text/5 hover:text-ui-text"
               }`}
             >
-              <span className="font-mono text-[10px] text-ink/35">00</span>
+              <span className="font-mono text-[10px] text-ui-muted">00</span>
               Proposal details
             </button>
             {proposal.sections.map((section, index) => (
               <div
                 key={section.id}
                 className={`min-w-max lg:min-w-0 ${
-                  selectedId === section.id ? "bg-[#d8dccb]" : ""
+                  selectedId === section.id ? "bg-ui-control" : ""
                 }`}
               >
                 <div className="flex items-center">
@@ -121,9 +112,9 @@ export function DatabaseProposalEditor({
                     aria-current={
                       selectedId === section.id ? "page" : undefined
                     }
-                    className="flex min-w-max flex-1 items-center gap-3 rounded-md px-3 py-3 text-left text-sm text-ink/65 transition hover:text-ink lg:min-w-0 lg:rounded-none lg:px-5"
+                    className="flex min-w-max flex-1 items-center gap-3 rounded-md px-3 py-3 text-left text-sm text-ui-muted transition hover:text-ui-text lg:min-w-0 lg:rounded-none lg:px-5"
                   >
-                    <span className="font-mono text-[10px] text-ink/35">
+                    <span className="font-mono text-[10px] text-ui-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="truncate">
@@ -147,10 +138,10 @@ export function DatabaseProposalEditor({
 
           <AddSectionForm proposal={proposal} />
 
-          <div className="mx-5 my-6 hidden border-t border-ink/10 pt-5 lg:block">
+          <div className="mx-5 my-6 hidden border-t border-ui-text/10 pt-5 lg:block">
             <div className="flex gap-3">
-              <Mark className="size-5 text-olive" />
-              <p className="text-xs leading-5 text-ink/50">
+              <Mark className="size-5 text-ui-accent" />
+              <p className="text-xs leading-5 text-ui-accent">
                 Changes update the draft only. Published revisions stay
                 unchanged.
               </p>
@@ -158,7 +149,7 @@ export function DatabaseProposalEditor({
           </div>
         </aside>
 
-        <main className="min-w-0 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <main className="editor-inspector min-w-0 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
           <div className="mx-auto max-w-3xl">
             {selectedId === "details" ? (
               <ProposalDetailsForm
@@ -174,7 +165,7 @@ export function DatabaseProposalEditor({
               />
             ) : (
               <div className="editor-panel text-center">
-                <p className="text-sm text-ink/55">
+                <p className="text-sm text-ui-muted">
                   Select a section to continue editing.
                 </p>
               </div>
@@ -215,16 +206,24 @@ function PublicationControls({
               ? `Unpublished · ${proposal.publication.latestRevisionNumber} revisions preserved`
               : "Not yet published"}
         </p>
-        <p className="mt-0.5 text-[11px] text-ink/45">
+        <p className="mt-0.5 text-[11px] text-ui-muted">
           {proposal.publication.hasUnpublishedChanges
             ? "Draft has unpublished changes"
             : "Draft matches the published revision"}
         </p>
       </div>
 
+      <Link target="_blank" rel="noopener noreferrer"
+        href={`/proposals/${proposal.id}/preview`}
+        className="button button-light h-10 px-4"
+      >
+        <Eye />
+        <span className="hidden sm:inline">Preview</span>
+      </Link>
+
       {isPublished && (
         <>
-          <Link
+          <Link target="_blank" rel="noopener noreferrer"
             href={proposal.publication.currentResponseUrl ?? `/p/${proposal.publication.currentPublishedSlug}`}
             className="button button-light h-10 px-4"
           >
@@ -313,7 +312,7 @@ function PublicationFeedback({
   return (
     <div
       className={`basis-full text-right text-xs ${
-        state.status === "success" ? "text-olive" : "text-red-700"
+        state.status === "success" ? "text-ui-accent" : "text-ui-danger"
       }`}
       role={state.status === "success" ? "status" : "alert"}
       aria-live="polite"
@@ -322,7 +321,7 @@ function PublicationFeedback({
       {state.publicUrl && (
         <>
           {" "}
-          <Link className="underline" href={state.publicUrl}>
+          <Link target="_blank" rel="noopener noreferrer" className="underline" href={state.publicUrl}>
             Open public preview
           </Link>
         </>
@@ -330,7 +329,7 @@ function PublicationFeedback({
       {state.responseUrl && (
         <>
           {" "}
-          <Link className="underline" href={state.responseUrl}>
+          <Link target="_blank" rel="noopener noreferrer" className="underline" href={state.responseUrl}>
             Open client response link
           </Link>
         </>
@@ -669,7 +668,7 @@ function AddSectionForm({ proposal }: { proposal: EditableProposal }) {
   );
 
   return (
-    <form action={action} className="mx-4 mt-5 border-t border-ink/10 pt-5">
+    <form action={action} className="mx-4 mt-5 border-t border-ui-text/10 pt-5">
       <input type="hidden" name="proposalId" value={proposal.id} />
       <input
         type="hidden"
@@ -698,14 +697,14 @@ function AddSectionForm({ proposal }: { proposal: EditableProposal }) {
           <button
             type="submit"
             disabled={pending}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-paper disabled:opacity-50"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-ui-accent text-ui-selection-text disabled:opacity-50"
             aria-label="Add selected section"
           >
             <Plus />
           </button>
         </div>
       ) : (
-        <p className="text-xs leading-5 text-ink/45">
+        <p className="text-xs leading-5 text-ui-muted">
           All available section types are in use.
         </p>
       )}
@@ -755,7 +754,7 @@ function SectionStructureControls({
         <button
           type="submit"
           disabled={index === 0 || movePending}
-          className="grid size-7 place-items-center rounded text-xs hover:bg-white/50 disabled:opacity-25"
+          className="grid size-7 place-items-center rounded text-xs hover:bg-ui-text/5 disabled:opacity-25"
           aria-label={`Move ${SECTION_LABELS[proposal.sections[index].type]} up`}
         >
           ↑
@@ -767,7 +766,7 @@ function SectionStructureControls({
         <button
           type="submit"
           disabled={index === sectionCount - 1 || movePending}
-          className="grid size-7 place-items-center rounded text-xs hover:bg-white/50 disabled:opacity-25"
+          className="grid size-7 place-items-center rounded text-xs hover:bg-ui-text/5 disabled:opacity-25"
           aria-label={`Move ${SECTION_LABELS[proposal.sections[index].type]} down`}
         >
           ↓
@@ -779,7 +778,7 @@ function SectionStructureControls({
           <button
             type="submit"
             disabled={removePending}
-            className="grid size-7 place-items-center rounded text-sm text-ink/45 hover:bg-red-50 hover:text-red-700 disabled:opacity-25"
+            className="grid size-7 place-items-center rounded text-sm text-ui-muted hover:bg-ui-danger/10 hover:text-ui-danger disabled:opacity-25"
             aria-label={`Remove ${SECTION_LABELS[proposal.sections[index].type]}`}
           >
             ×
@@ -801,7 +800,7 @@ function SectionStructureControls({
 function EditorHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div className="mb-8">
-      <p className="eyebrow text-olive">{eyebrow}</p>
+      <p className="eyebrow text-ui-accent">{eyebrow}</p>
       <h1 className="mt-2 font-display text-4xl tracking-[-0.035em]">{title}</h1>
     </div>
   );
@@ -815,7 +814,7 @@ function FormFooter({
   pending: boolean;
 }) {
   return (
-    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5">
+    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ui-text/10 pt-5">
       <ActionFeedback state={state} />
       <button
         type="submit"
@@ -837,14 +836,14 @@ function ActionFeedback({
 }) {
   if (state.status === "idle") {
     return compact ? null : (
-      <span className="text-xs text-ink/40">Changes are saved manually.</span>
+      <span className="text-xs text-ui-muted">Changes are saved manually.</span>
     );
   }
 
   return (
     <p
       className={`${compact ? "mt-2" : ""} text-xs ${
-        state.status === "saved" ? "text-olive" : "text-red-700"
+        state.status === "saved" ? "text-ui-accent" : "text-ui-danger"
       }`}
       role={state.status === "saved" ? "status" : "alert"}
       aria-live="polite"
@@ -868,7 +867,7 @@ function Field({
   return (
     <label className={`block ${className}`}>
       <span className="field-label">{label}</span>
-      {hint && <span className="mb-2 block text-xs text-ink/45">{hint}</span>}
+      {hint && <span className="mb-2 block text-xs text-ui-muted">{hint}</span>}
       {children}
     </label>
   );

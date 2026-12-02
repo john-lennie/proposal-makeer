@@ -166,7 +166,7 @@ all of the following before deploying the application for real users:
 - [ ] Add `RESEND_API_KEY` to the Vercel Production environment as a sensitive
       value.
 - [ ] Add `AUTH_EMAIL_FROM` using the verified domain, for example
-      `Sonder <auth@example.com>`.
+      `Forthway <auth@example.com>`.
 - [ ] Confirm `BETTER_AUTH_URL` exactly matches the final HTTPS production
       origin, without a trailing slash.
 - [ ] Redeploy after configuring the variables; Vercel environment changes do
@@ -208,3 +208,26 @@ Focused validation, permission, and rendering checks:
 ```bash
 pnpm exec vitest run tests/brand.test.ts tests/inline-proposal.test.ts tests/brand-and-inline-actions.test.ts tests/proposal-rendering.test.tsx
 ```
+
+## Interface design
+
+The workspace uses a Cargo-inspired tool interface: charcoal panels, compact
+sans-serif controls, royal blue active states, and visual proposal collections.
+Client documents retain their studio branding. Research sources, design tokens,
+and component boundaries are documented in [the design language guide](docs/design-language.md).
+
+
+### Managing items while editing on page
+
+In **Edit on page**, open **Add, remove, or reorder items** beneath a section.
+Edit multiple objectives, terms, scope names and inclusions, deliverables,
+timeline phase names, or pricing names freely. Adding, removing, and reordering
+items also stays local until you choose **Save** at the bottom right, beside
+the last Add button. Save commits all pending changes in that accordion together.
+Ctrl/Cmd+Enter in an item also saves the accordion. Validation or stale-draft
+errors retain your unsaved changes for correction or retry. Navigation warns
+about unsaved changes. Published revisions change only when republished.
+
+Project overview body copy remains directly editable without item-management
+controls. Editing text directly on the proposal keeps its floating Save/Cancel
+toolbar.

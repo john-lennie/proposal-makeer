@@ -33,8 +33,8 @@ export function ProposalResponseForm({
 
   if (!responseToken && !recordedDecision) {
     return (
-      <div className="mt-10 border-t border-white/20 pt-7 text-center">
-        <p className="text-sm leading-6 text-white/65">
+      <div className="mt-10 border-t border-black/10 pt-7 text-center">
+        <p className="text-sm leading-6 text-black">
           Use the private response link supplied by the proposal author to accept
           or decline this proposal.
         </p>
@@ -43,12 +43,12 @@ export function ProposalResponseForm({
   }
 
   return (
-    <form action={action} className="form-fields-inverse mt-10" aria-describedby="proposal-response-status">
+    <form action={action} className="mt-10" aria-describedby="proposal-response-status">
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="responseToken" value={responseToken ?? ""} />
       {!recordedDecision && (
         <div className="mx-auto mb-7 grid max-w-xl gap-4 text-left sm:grid-cols-2">
-          <label className="text-sm text-white/75">
+          <label className="text-sm text-black">
             Your name
             <input
               required
@@ -60,7 +60,7 @@ export function ProposalResponseForm({
               className="mt-2"
             />
           </label>
-          <label className="text-sm text-white/75">
+          <label className="text-sm text-black">
             Your email
             <input
               required
@@ -72,7 +72,7 @@ export function ProposalResponseForm({
               className="mt-2"
             />
           </label>
-          <label className="flex items-start gap-3 text-sm leading-6 text-white/75 sm:col-span-2">
+          <label className="flex items-start gap-3 text-sm leading-6 text-black sm:col-span-2">
             <input required type="checkbox" name="confirmed" value="yes" className="mt-1 size-4" />
             I confirm that I am authorized to respond to this proposal and that
             the decision selected below will be recorded against this revision.
@@ -89,7 +89,7 @@ export function ProposalResponseForm({
           name="decision"
           value="ACCEPTED"
           disabled={pending || Boolean(recordedDecision)}
-          className="button bg-[var(--brand-accent,#d6dcbf)] text-[var(--brand-on-accent,#20231d)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-55"
+          className="button proposal-button-primary disabled:cursor-not-allowed disabled:opacity-55"
         >
           {recordedDecision === "ACCEPTED" ? "Proposal accepted" : acceptLabel}
         </button>
@@ -98,7 +98,7 @@ export function ProposalResponseForm({
           name="decision"
           value="DECLINED"
           disabled={pending || Boolean(recordedDecision)}
-          className="button border border-white/25 text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-55"
+          className="button proposal-button-secondary disabled:cursor-not-allowed disabled:opacity-55"
         >
           {recordedDecision === "DECLINED" ? "Proposal declined" : declineLabel}
         </button>
@@ -106,7 +106,7 @@ export function ProposalResponseForm({
       <p
         id="proposal-response-status"
         aria-live="polite"
-        className={`mt-5 min-h-5 text-sm ${state.status === "error" ? "text-red-200" : "text-white/65"}`}
+        className={`mt-5 min-h-5 text-sm ${state.status === "error" ? "text-black" : "text-black"}`}
       >
         {state.message ||
           (recordedDecision

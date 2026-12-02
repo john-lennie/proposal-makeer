@@ -32,7 +32,7 @@ export async function generateMetadata({
 
   if (!proposal) {
     return {
-      title: "Proposal not found — Sonder",
+      title: "Proposal not found — Forthway",
       robots: { index: false, follow: false },
     };
   }

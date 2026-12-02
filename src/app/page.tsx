@@ -1,116 +1,23 @@
 import Link from "next/link";
+import { Mark, Plus } from "@/components/icons";
 
-import { ArrowUpRight, Check, Mark } from "@/components/icons";
-
-const principles = [
-  "Structured sections that keep every proposal coherent",
-  "Private preview before anything reaches your client",
-  "Published revisions that preserve exactly what was accepted",
+const steps = [
+  { number: "01", title: "Set your identity", body: "Your name, logo, color, and type. A starting point that feels like your studio." },
+  { number: "02", title: "Work on the page", body: "Shape your story, scope, and pricing directly in the proposal. Keep the work in view." },
+  { number: "03", title: "Publish a decision", body: "Share a standalone page. Keep a clear record of the revision your client accepts." },
 ];
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-paper text-ink">
-      <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
-        <Link
-          href="/"
-          className="flex items-center gap-3 font-semibold tracking-[-0.03em]"
-          aria-label="Sonder proposals home"
-        >
-          <Mark />
-          Sonder
-        </Link>
-        <nav className="flex items-center gap-3" aria-label="Primary navigation">
-          <a
-            href="#how-it-works"
-            className="hidden px-3 py-2 text-sm text-ink/65 transition hover:text-ink sm:block"
-          >
-            How it works
-          </a>
-          <Link href="/dashboard" className="button button-dark">
-            Open studio <ArrowUpRight />
-          </Link>
-        </nav>
-      </header>
-
-      <section className="mx-auto grid min-h-[calc(100vh-92px)] w-full max-w-[1440px] items-center gap-16 px-6 py-16 sm:px-10 lg:grid-cols-[1.08fr_.92fr] lg:px-16 lg:py-24">
-        <div className="max-w-3xl">
-          <p className="eyebrow mb-7">Proposals, thoughtfully presented</p>
-          <h1 className="font-display text-[clamp(3.75rem,8vw,8.6rem)] leading-[.82] tracking-[-0.065em]">
-            Make the work
-            <span className="block italic text-olive">feel inevitable.</span>
-          </h1>
-          <p className="mt-10 max-w-xl text-lg leading-8 text-ink/66 sm:text-xl">
-            Create polished, interactive proposals that give your ideas room to
-            breathe—and your clients a clear path to yes.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <Link href="/dashboard" className="button button-dark">
-              Create a proposal <ArrowUpRight />
-            </Link>
-            <Link
-              href="/p/demo-proposal"
-              className="text-link"
-            >
-              View an example
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[570px] lg:mr-0">
-          <div className="absolute -inset-6 -z-0 rounded-[2rem] bg-[#d9ddcc]" />
-          <div className="relative overflow-hidden rounded-[1.4rem] border border-ink/10 bg-cream shadow-[0_30px_80px_rgba(35,38,28,.14)]">
-            <div className="flex items-center justify-between border-b border-ink/10 px-7 py-5 text-[11px] uppercase tracking-[.2em] text-ink/45">
-              <span>Prepared for Alder House</span>
-              <span>01 / 09</span>
-            </div>
-            <div className="px-8 py-14 sm:px-12 sm:py-20">
-              <div className="mb-16 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em]">
-                <span className="grid size-7 place-items-center rounded-full border border-ink/30">
-                  N
-                </span>
-                North &amp; Finch
-              </div>
-              <p className="eyebrow">Private relocation proposal</p>
-              <h2 className="mt-5 max-w-sm font-display text-5xl leading-[.94] tracking-[-0.045em] sm:text-6xl">
-                A considered move, from first box to final detail.
-              </h2>
-              <div className="mt-14 flex items-end justify-between border-t border-ink/15 pt-5 text-sm">
-                <span className="text-ink/55">Toronto → Montréal</span>
-                <span>September 2026</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="how-it-works"
-        className="border-t border-ink/10 bg-ink px-6 py-24 text-paper sm:px-10 lg:px-16 lg:py-32"
-      >
-        <div className="mx-auto grid max-w-[1312px] gap-16 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="eyebrow text-paper/50">A calmer way to propose</p>
-            <h2 className="mt-5 max-w-md font-display text-5xl leading-none tracking-[-0.04em] sm:text-6xl">
-              Structure where it matters. Freedom where it counts.
-            </h2>
-          </div>
-          <ol className="divide-y divide-paper/15 border-y border-paper/15">
-            {principles.map((principle, index) => (
-              <li
-                key={principle}
-                className="flex gap-5 py-7 text-lg leading-7 text-paper/78"
-              >
-                <span className="mt-1 font-mono text-xs text-sage">
-                  0{index + 1}
-                </span>
-                <span className="flex-1">{principle}</span>
-                <Check className="mt-1 text-sage" />
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    </main>
-  );
+  return <main className="ui-shell ui-light landing-page">
+    <header className="workspace-menubar"><Link href="/" className="workspace-wordmark"><Mark className="size-5" />Forthway</Link><nav aria-label="Primary navigation" className="flex items-center gap-6 text-sm"><a href="#how-it-works" className="text-link hidden sm:inline-flex">How it works</a><Link href="/sign-in" className="text-link">Sign in</Link><Link href="/dashboard" className="button button-dark">Open workspace</Link></nav></header>
+    <section className="landing-hero">
+      <div className="landing-intro"><p className="ui-kicker">A proposal tool for independent studios.</p><h1>Good work.<br />Clear proposals.</h1><p className="landing-description">A workspace for turning your next project into a proposal that looks like you. Edit it, publish it, and give your client a clear way forward.</p><div className="flex flex-wrap items-center gap-6"><Link href="/proposals/new" className="button button-dark"><Plus />Make a proposal</Link><Link href="/p/demo-proposal" className="text-link text-sm">View an example</Link></div></div>
+      <div className="landing-editor" aria-label="Example proposal workspace">
+        <div className="landing-editor-bar"><span className="workspace-indicator" /><span>Identity & launch / Draft</span><span className="ml-auto text-ui-accent">Aa</span><span>↗</span></div>
+        <div className="landing-editor-body"><div className="landing-example-canvas"><span className="text-[10px] uppercase tracking-widest">Independent Studio</span><p>A new<br />point of view.</p><div className="flex justify-between border-t border-black/20 pt-3 text-[9px]"><span>Prepared for<br />Alder House</span><span>Brand identity<br />& launch</span></div></div><div className="landing-inspector"><span className="text-ui-accent">Proposal</span><span>01　Cover</span><span>02　Overview</span><span>03　Scope</span><span>04　Investment</span><span className="mt-auto border-t border-black/10 pt-3 text-black">Draft preview</span></div></div>
+      </div>
+    </section>
+    <section id="how-it-works" className="landing-steps"><div className="landing-section-label">From first idea to shared agreement.</div><div className="grid gap-10 md:grid-cols-3">{steps.map((step) => <div key={step.number}><span className="text-xs text-ui-accent">{step.number} /</span><h2 className="mb-3 mt-6 text-xl font-normal tracking-tight">{step.title}</h2><p className="max-w-sm text-base leading-7 text-black">{step.body}</p></div>)}</div></section>
+    <footer className="landing-footer"><span>Forthway — A space for your next proposal.</span><Link href="/dashboard" className="text-link">Enter workspace</Link></footer>
+  </main>;
 }

@@ -4,7 +4,7 @@ import { getEditableProposal } from "@/data/proposal-drafts";
 import { requireWorkspaceMember } from "@/lib/authorization";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Private proposal preview — Sonder", robots: { index: false, follow: false } };
+export const metadata = { title: "Private proposal preview — Forthway", robots: { index: false, follow: false } };
 
 export default async function ProposalPreviewPage({ params, searchParams }: {
   params: Promise<{ proposalId: string }>;

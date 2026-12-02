@@ -1,7 +1,7 @@
 import { AuthForm } from "@/components/auth-form";
 
 export const metadata = {
-  title: "Sign in — Sonder",
+  title: "Sign in — Forthway",
 };
 
 function safeCallback(value: string | undefined): string {

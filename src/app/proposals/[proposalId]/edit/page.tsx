@@ -28,7 +28,7 @@ export async function generateMetadata({
   const proposal = await getEditableProposal(workspaceId, proposalId);
 
   return {
-    title: proposal ? `Edit ${proposal.title} — Sonder` : "Proposal not found",
+    title: proposal ? `Edit ${proposal.title} — Forthway` : "Proposal not found",
     robots: { index: false, follow: false },
   };
 }
