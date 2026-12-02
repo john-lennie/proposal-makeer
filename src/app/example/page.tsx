@@ -3,16 +3,15 @@ import Link from "next/link";
 import { PublicProposalNav } from "@/components/public-proposal-nav";
 import { StructuredProposalDocument } from "@/components/structured-proposal-document";
 import { exampleProposal } from "@/lib/example-proposal";
-import { demoProposal } from "@/lib/proposal";
 
 export const metadata: Metadata = {
   title: "Example proposal — Forthway",
-  description: "Explore a fictional proposal built with Forthway.",
+  description: "Explore a visual identity proposal for Morrow & Moss, a fictional refillable home-care brand.",
 };
 
 export default function ExampleProposalPage() {
   return <main>
-    <PublicProposalNav proposal={demoProposal} theme={exampleProposal.theme} />
+    <PublicProposalNav proposal={{ company: exampleProposal.provider.displayName, sections: exampleProposal.sections.map((section) => ({ id: section.type === "text" ? "overview" : section.type })) }} theme={exampleProposal.theme} />
     <StructuredProposalDocument snapshot={exampleProposal} revisionLabel="Example only — responses are disabled." responseForm={
       <div className="mt-10">
         <p className="text-sm leading-6 text-black">This is a fictional example. Create your own proposal to share it with a client.</p>

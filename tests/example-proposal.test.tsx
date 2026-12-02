@@ -15,8 +15,13 @@ describe("public marketing example", () => {
     expect(parseProposalContentSnapshot(exampleProposal)).not.toBeNull();
     expect(exampleProposal.expiresAt).toBeUndefined();
     const html = renderToStaticMarkup(<ExampleProposalPage />);
-    expect(html).toContain("North &amp; Finch");
-    expect(html).toContain("Alder House");
+    expect(html).toContain("Outline Studio");
+    expect(html).toContain("Morrow &amp; Moss");
+    expect(html).toContain("Visual identity");
+    expect(html).toContain("Logo suite");
+    expect(html).not.toContain("North &amp; Finch");
+    expect(html).not.toContain("relocation");
+    expect(html).toContain('aria-label="Outline Studio proposal top"');
     expect(html).toContain('id="scope"');
     expect(html).toContain('id="pricing"');
     expect(html).toContain("Example only — responses are disabled.");

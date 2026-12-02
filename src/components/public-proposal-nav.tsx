@@ -1,5 +1,4 @@
 import { Mark } from "@/components/icons";
-import type { DemoProposal } from "@/lib/proposal";
 import type { ThemeSettings } from "@/db/types";
 import { brandStyle, isSafeLogoUrl } from "@/lib/brand";
 
@@ -10,7 +9,7 @@ const links = [
   { href: "#pricing", label: "Investment" },
 ];
 
-export function PublicProposalNav({ proposal, theme = {} }: { proposal: DemoProposal; theme?: ThemeSettings }) {
+export function PublicProposalNav({ proposal, theme = {} }: { proposal: { company: string; sections: readonly { id: string }[] }; theme?: ThemeSettings }) {
   return (
     <header className="proposal-navigation fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5" style={brandStyle(theme)}>
       <div className="mx-auto flex max-w-[1360px] items-center justify-between rounded-full border border-black/10 bg-white/95 px-4 py-2.5 text-black backdrop-blur-md sm:px-5">
