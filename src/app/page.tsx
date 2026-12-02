@@ -9,7 +9,7 @@ const steps = [
 
 export default function Home() {
   return <main className="ui-shell ui-light landing-page">
-    <header className="workspace-menubar"><Link href="/" className="workspace-wordmark"><Mark className="size-5" />Forthway</Link><nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm sm:gap-6"><a href="#how-it-works" className="text-link hidden sm:inline-flex">How it works</a><Link href="/sign-in" className="text-link">Sign in</Link><Link href="/dashboard" className="button button-dark">Open workspace</Link></nav></header>
+    <header className="workspace-menubar"><Link href="/" className="workspace-wordmark"><Mark className="size-5" />Forthway</Link><nav aria-label="Primary navigation" className="landing-nav"><a href="#how-it-works" className="text-link landing-nav-overview">How it works</a><Link href="/sign-in" className="text-link">Sign in</Link><Link href="/dashboard" className="button button-dark">Open workspace</Link></nav></header>
     <section className="landing-hero">
       <div className="landing-intro"><p className="ui-kicker">A proposal tool for independent studios.</p><h1>Say goodbye to clunky PDF proposals.</h1><p className="landing-description">Create branded proposals that look great, are mobile responsive and password protected.</p><div className="flex flex-wrap items-center gap-6"><Link href="/proposals/new" className="button button-dark"><Plus />Make a proposal</Link><Link href="/example" className="text-link text-sm">View an example</Link></div></div>
       <div className="landing-editor" aria-label="Example proposal workspace">

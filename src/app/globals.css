@@ -417,7 +417,8 @@ button {
 .auth-panel h1 { font-size: 30px; font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; }
 .auth-screen > div { max-width: 390px; }
 @media (max-width: 767px) {
-  .landing-page .workspace-menubar { gap: 8px; padding-inline: 12px; }
+  .landing-page .workspace-menubar { gap: 12px; padding: 14px 20px; }
+  .landing-page .landing-nav { gap: 12px; }
   .workspace-product { display: none; }
   .workspace-body { grid-template-columns: minmax(0, 1fr); }
   .workspace-sidebar { padding: 8px 16px; flex-direction: row; align-items: center; gap: 12px; border-right: 0; border-bottom: 1px solid #444; }
@@ -427,6 +428,13 @@ button {
   .workspace-page-heading { margin-bottom: 28px; }
   .ui-shell .button { min-height: 40px; }
   .editor-menubar { gap: 12px; }
+}
+
+.landing-page .workspace-menubar { flex-wrap: nowrap; }
+.landing-nav { display: flex; flex-shrink: 0; align-items: center; gap: 24px; white-space: nowrap; font-size: 14px; }
+@media (max-width: 639px) {
+  .landing-page .landing-nav-overview { display: none; }
+  .landing-page .landing-nav .button { padding-inline: 10px; }
 }
 
 .landing-hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 6vw; padding: clamp(60px, 10vw, 150px) clamp(24px, 6vw, 100px); max-width: 1600px; margin: auto; }
