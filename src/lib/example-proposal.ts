@@ -14,7 +14,7 @@ export const exampleProposal: ProposalContentSnapshot = {
     {
       id: "cover", type: "cover", eyebrow: "Visual identity proposal",
       title: "Everyday essentials. An identity worth remembering.",
-      subtitle: "A distinctive visual identity for Morrow & Moss, a fictional refillable home-care brand making lighter living feel effortless.",
+      subtitle: "A visual identity proposal for Morrow & Moss, a fictional home goods brand.",
       preparedFor: "Morrow & Moss", preparedBy: "Outline Studio", location: "Toronto, Canada", dateLabel: "Example proposal",
     },
     {
