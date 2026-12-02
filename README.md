@@ -166,9 +166,9 @@ all of the following before deploying the application for real users:
 - [ ] Add `RESEND_API_KEY` to the Vercel Production environment as a sensitive
       value.
 - [ ] Add `AUTH_EMAIL_FROM` using the verified domain, for example
-      `Forthway <auth@example.com>`.
-- [ ] Confirm `BETTER_AUTH_URL` exactly matches the final HTTPS production
-      origin, without a trailing slash.
+      `forthway.app <auth@forthway.app>`.
+- [ ] Set Production `BETTER_AUTH_URL=https://forthway.app`, without a trailing
+      slash. Password-reset and verification links use this origin.
 - [ ] Redeploy after configuring the variables; Vercel environment changes do
       not affect previous deployments.
 - [ ] Test sign-up verification and password-reset delivery with multiple email
@@ -177,6 +177,23 @@ all of the following before deploying the application for real users:
 Do not use Resend's test domain for a real launch. Production builds fail when
 email delivery is missing so verification cannot be accidentally disabled for
 real users.
+
+### Forthway authentication email domain
+
+Configure these variables in the hosting project's **Production** environment:
+
+```text
+BETTER_AUTH_URL=https://forthway.app
+AUTH_EMAIL_FROM=forthway.app <auth@forthway.app>
+```
+
+Verify `forthway.app` as a sending domain in Resend and ensure `RESEND_API_KEY`
+allows sending from that domain. Keep local development's `BETTER_AUTH_URL` set
+to `http://localhost:3000`. Redeploy after changing production variables, then
+request a fresh password-reset email. Its sender should be `forthway.app`, and
+its reset URL should start with `https://forthway.app/api/auth/reset-password/`.
+The reset endpoint then redirects to `/reset-password` on that origin; the
+client requests that relative path. Previously sent emails retain their old URLs.
 
 ## Workspace branding and direct editing
 
